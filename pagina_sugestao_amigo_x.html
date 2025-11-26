@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sugestão de presente Amigo X</title>
+<style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { text-align: center; }
+    .form-section { max-width: 500px; margin: auto; }
+    .names { margin-bottom: 20px; }
+    .names label { display: block; margin: 5px 0; }
+    input[type="text"] { width: 100%; padding: 8px; margin-top: 10px; }
+    .submit-btn { margin-top: 20px; background: #4CAF50; color: white; font-size: 16px; border: none; padding: 10px; cursor: pointer; width: 100%; }
+    .submit-btn:hover { background-color: #45a049; }
+</style>
+</head>
+<body>
+<h1>Sugestão de presente Amigo X</h1>
+<div class="form-section">
+    <form id="giftForm">
+        <div class="names">
+            <label><input type="radio" name="amigo" value="Bigode"> Bigode</label>
+            <label><input type="radio" name="amigo" value="Guga"> Guga</label>
+            <label><input type="radio" name="amigo" value="Paulo"> Paulo</label>
+            <label><input type="radio" name="amigo" value="Andre"> Andre</label>
+            <label><input type="radio" name="amigo" value="Rafael"> Rafael</label>
+            <label><input type="radio" name="amigo" value="Beiça"> Beiça</label>
+            <label><input type="radio" name="amigo" value="Bahial"> Bahial</label>
+            <label><input type="radio" name="amigo" value="Claudinho"> Claudinho</label>
+            <label><input type="radio" name="amigo" value="Leo"> Leo</label>
+            <label><input type="radio" name="amigo" value="Marcelo POW"> Marcelo POW</label>
+        </div>
+        <input type="text" id="sugestao" name="sugestao" placeholder="Digite sua sugestão de presente" required>
+        <button type="submit" class="submit-btn">Enviar Sugestão</button>
+    </form>
+</div>
+
+<script>
+document.getElementById('giftForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const amigo = document.querySelector('input[name="amigo"]:checked');
+    const sugestao = document.getElementById('sugestao').value.trim();
+
+    if (!amigo) {
+        alert('Por favor, selecione um amigo.');
+        return;
+    }
+
+    const data = { nome: amigo.value, sugestao: sugestao };
+
+    fetch('https://script.google.com/macros/s/AKfycbzGp3dYpHcS6oQK7fHsGpHAUySadNzdAtTa-gh6BPDqZpqKPwzmwUCUN7fF-ukcABsiAw/exec', {
+        method: 'POST',
+        body: JSON.stringify(data)
+    })
+    .then(response => response.text())
+    .then(result => alert('Sugestão enviada com sucesso!'))
+    .catch(error => alert('Erro ao enviar: ' + error));
+});
+</script>
+</body>
+</html>
